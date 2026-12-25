@@ -4,610 +4,618 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VEYRA | Photographer Portal</title>
+<title>VEYRA | Contributor Portal</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root {
-  --bg:#101214;--panel:#191d20;--panel2:#22272b;
-  --text:#f3f2ed;--muted:#9da5a8;--gold:#c9a66b;
-  --line:#30363a;--red:#d87575;--green:#76b99a;
+  --bg:#101411;--panel:#191f1b;--panel2:#222a24;
+  --line:#303b33;--text:#f4f5f2;--muted:#aab3aa;
+  --green:#c2d9b2;--red:#e78d8d;--gold:#e1c78c;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font-family:Inter,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%}
+.brand{font-size:25px;font-weight:800;letter-spacing:5px}.brand span{color:var(--green)}
 button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-header{height:76px;border-bottom:1px solid var(--line);
-display:flex;align-items:center;justify-content:space-between;
-padding:0 6%;background:#131618}
-.brand{font-size:25px;letter-spacing:5px;font-weight:700}
-.brand small{display:block;font-size:9px;letter-spacing:3px;
-color:var(--gold);margin-top:4px}
-main{max-width:1100px;margin:45px auto;padding:0 22px}
-h1{font-size:34px;font-weight:500;margin:0 0 10px}
-h2{font-size:22px;font-weight:500}
-p{color:var(--muted);line-height:1.6}
-.gold{color:var(--gold)}
-.muted{color:var(--muted)}
-.hidden{display:none!important}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0}
-button,.btn{border:1px solid var(--line);background:var(--panel2);
-color:var(--text);padding:12px 17px;border-radius:5px}
-button.primary{background:var(--gold);color:#171717;
-border-color:var(--gold);font-weight:700}
-button.danger{color:#ffaaaa}
+button{border:0;border-radius:8px;padding:12px 16px;font-weight:700;cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
-.card{background:var(--panel);border:1px solid var(--line);
-padding:24px;border-radius:8px;margin-bottom:18px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.field{margin:14px 0}
-label{display:block;font-size:13px;color:#c3c8c8;margin-bottom:8px}
-input,textarea,select{width:100%;background:#111517;
-border:1px solid var(--line);border-radius:5px;padding:13px;
-color:var(--text);outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+.primary{background:var(--green);color:#172019}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.danger{background:#492626;color:#ffdada}
+.container{width:min(1120px,92%);margin:40px auto}
+.auth{width:min(520px,92%);margin:55px auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:20px}
+h1{font-size:clamp(27px,4vw,40px);margin:0 0 12px}
+h2{font-size:21px;margin:0 0 18px}
+h3{font-size:17px;margin:0 0 10px}
+p{color:var(--muted);line-height:1.6}
+label{display:block;font-size:13px;color:var(--muted);margin:15px 0 7px}
+input,textarea,select{width:100%;padding:13px;background:#111713;color:var(--text);border:1px solid var(--line);border-radius:8px;outline:none}
 textarea{min-height:105px;resize:vertical}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-.status{display:inline-block;padding:6px 10px;border-radius:4px;
-font-size:12px;background:#30363a;color:#ddd}
-.status.approved,.status.published{color:#9ce0b9}
-.status.pending,.status.pending_review{color:#e6c58b}
-.status.rejected{color:#f29c9c}
-.notice{padding:13px;border:1px solid var(--line);
-background:var(--panel2);border-radius:5px;margin:15px 0;
-white-space:pre-wrap;line-height:1.5}
-.photo{display:grid;grid-template-columns:125px 1fr;gap:16px;
-padding:15px 0;border-bottom:1px solid var(--line)}
-.photo img{width:125px;height:100px;object-fit:cover;
-border-radius:4px;background:#222}
-.photo:last-child{border:0}
-.checks{display:flex;gap:14px;flex-wrap:wrap}
-.checks label{display:flex;align-items:center;gap:7px}
-.checks input{width:auto}
-small{color:var(--muted)}
-footer{text-align:center;padding:35px;color:var(--muted);
-border-top:1px solid var(--line);margin-top:70px;font-size:12px}
-@media(max-width:650px){
- .grid{grid-template-columns:1fr}
- .photo{grid-template-columns:85px 1fr}
- .photo img{width:85px;height:85px}
- main{margin:28px auto}
- h1{font-size:27px}
-}
+input:focus,textarea:focus{border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{background:var(--panel2);padding:18px;border-radius:10px}
+.stat strong{display:block;font-size:28px;margin-bottom:5px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:25px 0}
+.tab{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.tab.active{background:var(--green);color:#172019}
+.hidden{display:none!important}
+.message{padding:12px;border-radius:8px;margin-top:14px;font-size:14px;line-height:1.5}
+.success{background:#1c3825;color:#c9edce}
+.error{background:#482323;color:#ffd0d0}
+.notice{background:#302c1e;color:#f0dfad}
+.muted{color:var(--muted)}
+.item{border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0;background:#151a17}
+.item-top,.between{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;text-transform:uppercase;background:#333b35}
+.status.approved,.status.published{background:#24452d;color:#c8edce}
+.status.rejected{background:#4a2929;color:#ffcaca}
+.status.pending,.status.pending_review{background:#493d23;color:#f2dca8}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px}
+.photo-card{background:#151a17;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.photo-card img{width:100%;height:180px;object-fit:cover;background:#252b27}
+.photo-info{padding:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.actions button{flex:1}
+.empty{padding:30px;text-align:center;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+.footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
+@media(max-width:650px){.grid,.stats{grid-template-columns:1fr}.container{margin-top:25px}.panel{padding:18px}}
 </style>
 </head>
 <body>
+
 <header>
- <div class="brand">VEYRA<small>PHOTOGRAPHER CONTRIBUTOR PORTAL</small></div>
- <button id="logout" class="hidden">Sign out</button>
+  <div class="brand">VEYRA<span>.</span></div>
+  <div id="headerActions"></div>
 </header>
 
-<main>
-<section id="welcome">
- <p class="gold">INDEPENDENT PHOTOGRAPHY • GLOBAL STORIES</p>
- <h1>Share your perspective.</h1>
- <p>Submit your photography to VEYRA. Manage your contributor account,
- upload your work and follow its editorial review.</p>
- <div class="tabs">
-  <button class="primary" onclick="showAuth('login')">Sign in</button>
-  <button onclick="showAuth('register')">Apply as photographer</button>
- </div>
+<section id="authScreen" class="auth">
+  <div class="panel">
+    <h1>Contribute to VEYRA.</h1>
+    <p>Join our international network of photographers and photojournalists. Submit your work and become part of VEYRA.</p>
+    <div class="tabs">
+      <button class="tab active" id="loginTab" onclick="showAuth('login')">Login</button>
+      <button class="tab" id="registerTab" onclick="showAuth('register')">Create account</button>
+    </div>
+    <form id="loginForm">
+      <label>Email address</label>
+      <input id="loginEmail" type="email" required autocomplete="email">
+      <label>Password</label>
+      <input id="loginPassword" type="password" required autocomplete="current-password">
+      <button class="primary" style="width:100%;margin-top:20px">Login</button>
+    </form>
+    <form id="registerForm" class="hidden">
+      <label>Full name</label>
+      <input id="registerName" required>
+      <label>Email address</label>
+      <input id="registerEmail" type="email" required autocomplete="email">
+      <label>Password (minimum 8 characters)</label>
+      <input id="registerPassword" type="password" minlength="8" required autocomplete="new-password">
+      <button class="primary" style="width:100%;margin-top:20px">Create account</button>
+    </form>
+    <div id="authMessage"></div>
+  </div>
 </section>
 
-<section id="auth" class="hidden">
- <div class="card">
-  <h2 id="authTitle">Sign in</h2>
-  <div id="authMessage" class="notice hidden"></div>
-  <form id="authForm">
-   <div id="nameField" class="field hidden">
-    <label>Full name</label><input id="fullName" autocomplete="name">
-   </div>
-   <div class="field">
-    <label>Email address</label>
-    <input id="email" type="email" required autocomplete="email">
-   </div>
-   <div class="field">
-    <label>Password</label>
-    <input id="password" type="password" required minlength="8"
-    autocomplete="current-password">
-   </div>
-   <button class="primary" id="authSubmit" type="submit">Sign in</button>
-  </form>
-  <p id="authSwitch"></p>
-  <button onclick="showWelcome()">Back</button>
- </div>
+<section id="applicationScreen" class="auth hidden">
+  <div class="panel">
+    <h1>Contributor application</h1>
+    <p>Introduce yourself and tell our editorial team about your photography experience.</p>
+    <form id="applicationForm">
+      <label>Full name</label>
+      <input id="appName" required>
+      <label>Email address</label>
+      <input id="appEmail" type="email" required>
+      <label>Country</label>
+      <input id="appCountry" required>
+      <label>Photography experience</label>
+      <input id="appExperience" placeholder="e.g. 5 years freelance photojournalism" required>
+      <label>Biography</label>
+      <textarea id="appBiography" required></textarea>
+      <label>Specialties (separate with commas)</label>
+      <input id="appSpecialties" placeholder="Photojournalism, documentary, environment" required>
+      <label>Portfolio website (optional)</label>
+      <input id="appPortfolio" type="url" placeholder="https://">
+      <button class="primary" style="width:100%;margin-top:20px">Submit application</button>
+    </form>
+    <div id="applicationMessage"></div>
+    <button class="secondary" style="width:100%;margin-top:12px" onclick="logout()">Back to login</button>
+  </div>
 </section>
 
-<section id="application" class="hidden">
- <div class="card">
-  <p class="gold">CONTRIBUTOR APPLICATION</p>
-  <h1>Apply to VEYRA</h1>
-  <p>Tell us about your work and photographic experience.</p>
-  <div id="applicationMessage" class="notice hidden"></div>
-  <form id="applicationForm">
-   <div class="grid">
-    <div class="field">
-     <label>Full name</label>
-     <input id="appName" required>
+<section id="dashboardScreen" class="container hidden">
+  <div class="between">
+    <div>
+      <p style="margin:0">CONTRIBUTOR WORKSPACE</p>
+      <h1 id="welcomeTitle">Welcome</h1>
+      <p id="profileStatus"></p>
     </div>
-    <div class="field">
-     <label>Email</label>
-     <input id="appEmail" type="email" required>
+    <button class="secondary" onclick="logout()">Sign out</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="overview" onclick="showTab('overview')">Overview</button>
+    <button class="tab" data-tab="upload" onclick="showTab('upload')">Upload photos</button>
+    <button class="tab" data-tab="submissions" onclick="showTab('submissions')">My submissions</button>
+    <button class="tab hidden" id="adminTab" data-tab="admin" onclick="showTab('admin')">Admin panel</button>
+  </div>
+
+  <div id="overviewTab">
+    <div class="stats">
+      <div class="stat"><strong id="statTotal">0</strong><span class="muted">My submissions</span></div>
+      <div class="stat"><strong id="statPending">0</strong><span class="muted">Under review</span></div>
+      <div class="stat"><strong id="statPublished">0</strong><span class="muted">Published</span></div>
     </div>
-    <div class="field">
-     <label>Country</label>
-     <input id="country" required>
+    <div class="panel" style="margin-top:20px">
+      <h2>Contributor information</h2>
+      <p id="profileInfo">Loading...</p>
     </div>
-    <div class="field">
-     <label>Photography experience</label>
-     <input id="experience" placeholder="e.g. 5 years freelance" required>
+  </div>
+
+  <div id="uploadTab" class="hidden">
+    <div class="panel">
+      <h2>Submit photographs</h2>
+      <p>Upload original photographs for editorial review. JPG, PNG and WebP formats are accepted. Maximum 15 MB per photograph.</p>
+      <div id="uploadRestriction" class="message notice hidden"></div>
+      <form id="uploadForm">
+        <label>Photo title</label>
+        <input id="photoTitle" required>
+        <label>Caption / description</label>
+        <textarea id="photoCaption"></textarea>
+        <div class="grid">
+          <div><label>Location</label><input id="photoLocation" placeholder="City, country"></div>
+          <div><label>Date photographed</label><input id="photoDate" type="date"></div>
+        </div>
+        <label>Photographer credit</label>
+        <input id="photoCredit" required>
+        <label>Select photographs</label>
+        <input id="photoFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+        <button class="primary" id="uploadButton" style="width:100%;margin-top:18px">Upload and submit for review</button>
+      </form>
+      <div id="uploadMessage"></div>
     </div>
-   </div>
-   <div class="field">
-    <label>Biography</label>
-    <textarea id="biography" required
-    placeholder="Introduce yourself and your photography work"></textarea>
-   </div>
-   <div class="field">
-    <label>Photography specialties</label>
-    <div class="checks">
-     <label><input type="checkbox" name="specialty" value="Photojournalism"> Photojournalism</label>
-     <label><input type="checkbox" name="specialty" value="Documentary"> Documentary</label>
-     <label><input type="checkbox" name="specialty" value="Portrait"> Portrait</label>
-     <label><input type="checkbox" name="specialty" value="Environment"> Environment</label>
-     <label><input type="checkbox" name="specialty" value="News"> News</label>
-     <label><input type="checkbox" name="specialty" value="Sports"> Sports</label>
-     <label><input type="checkbox" name="specialty" value="Travel"> Travel</label>
-     <label><input type="checkbox" name="specialty" value="Other"> Other</label>
+  </div>
+
+  <div id="submissionsTab" class="hidden">
+    <div class="panel">
+      <h2>My photographs</h2>
+      <div id="myPhotos"><div class="empty">Loading...</div></div>
     </div>
-   </div>
-   <div class="field">
-    <label>Portfolio URL</label>
-    <input id="portfolio" type="url" placeholder="https://..." required>
-   </div>
-   <p><small>By applying, you agree that VEYRA may review your submitted
-   information for contributor approval.</small></p>
-   <button class="primary" id="applicationSubmit">Submit application</button>
-  </form>
- </div>
+  </div>
+
+  <div id="adminTabContent" class="hidden">
+    <div class="panel">
+      <h2>Contributor applications</h2>
+      <div id="adminApplications"><div class="empty">Loading...</div></div>
+    </div>
+    <div class="panel">
+      <h2>Photo editorial review</h2>
+      <div id="adminPhotos"><div class="empty">Loading...</div></div>
+    </div>
+  </div>
 </section>
 
-<section id="dashboard" class="hidden">
- <p class="gold">CONTRIBUTOR WORKSPACE</p>
- <h1 id="greeting">Welcome to VEYRA</h1>
- <p id="accountStatus"></p>
- <div class="tabs">
-  <button onclick="showPanel('overview')">Overview</button>
-  <button onclick="showPanel('upload')">Upload photographs</button>
-  <button onclick="showPanel('submissions')">My submissions</button>
-  <button id="adminTab" class="hidden" onclick="showPanel('admin')">Administration</button>
- </div>
-
- <div id="overview" class="panel">
-  <div class="card">
-   <h2>Contributor account</h2>
-   <div id="profileInfo"></div>
-  </div>
-  <div class="card">
-   <h2>Editorial workflow</h2>
-   <p>Upload your photographs for editorial review.
-   Once approved, published images become available on VEYRA.</p>
-  </div>
- </div>
-
- <div id="upload" class="panel hidden">
-  <div class="card">
-   <h2>Submit photographs</h2>
-   <p>Only approved photographers can submit images.</p>
-   <div id="uploadMessage" class="notice hidden"></div>
-   <form id="uploadForm">
-    <div class="field">
-     <label>Photograph title</label>
-     <input id="photoTitle" required maxlength="200">
-    </div>
-    <div class="field">
-     <label>Caption / description</label>
-     <textarea id="caption" placeholder="Describe the photograph"></textarea>
-    </div>
-    <div class="grid">
-     <div class="field">
-      <label>Location</label>
-      <input id="location" placeholder="City, country">
-     </div>
-     <div class="field">
-      <label>Date photographed</label>
-      <input id="photoDate" type="date">
-     </div>
-    </div>
-    <div class="field">
-     <label>Photographer credit</label>
-     <input id="credit" placeholder="Your name">
-    </div>
-    <div class="field">
-     <label>Select photograph(s)</label>
-     <input id="photoFiles" type="file" accept="image/jpeg,image/png,image/webp"
-     multiple required>
-     <small>JPEG, PNG or WebP. Maximum 15 MB per image.</small>
-    </div>
-    <button class="primary" id="uploadSubmit">Upload for review</button>
-   </form>
-  </div>
- </div>
-
- <div id="submissions" class="panel hidden">
-  <div class="card">
-   <h2>My photographs</h2>
-   <button onclick="loadPhotos()">Refresh submissions</button>
-   <div id="myPhotos"></div>
-  </div>
- </div>
-
- <div id="admin" class="panel hidden">
-  <div class="card">
-   <h2>Photographer applications</h2>
-   <button onclick="loadApplications()">Refresh applications</button>
-   <div id="applicationsList"></div>
-  </div>
-  <div class="card">
-   <h2>Photo editorial review</h2>
-   <button onclick="loadAdminPhotos()">Refresh photographs</button>
-   <div id="adminPhotos"></div>
-  </div>
- </div>
-</section>
-</main>
-
-<footer>VEYRA · PHOTOGRAPHER CONTRIBUTOR PORTAL</footer>
+<div class="footer">VEYRA — Independent photography and visual journalism.</div>
 
 <script>
+(() => {
+"use strict";
+
+// YOUR SUPABASE PROJECT
 const SUPABASE_URL = "https://bwvyxwjgtypsikgmmbay.supabase.co";
-const SUPABASE_KEY = "sb_publishable_PO5pLdr3qLXCPR97p-OYHA";
-
-const { createClient } = supabase;
-const db = createClient(SUPABASE_URL, SUPABASE_KEY);
-
-const BUCKET = "veyra-photos";
-let currentUser = null;
-let currentProfile = null;
-let isAdmin = false;
-let authMode = "login";
+const SUPABASE_KEY = "sb_publishable_PO5pLdr3qLXCPR97p-OYHA_2HZlCFro";
+const PHOTO_BUCKET = "veyra-photos";
+const MAX_FILE_SIZE = 15 * 1024 * 1024;
 
 const $ = id => document.getElementById(id);
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 
-function message(id, text, error=false) {
- const el = $(id);
- el.textContent = text;
- el.classList.remove("hidden");
- el.style.borderColor = error ? "#a85b5b" : "#4c8c70";
+let db;
+let currentUser = null;
+let currentProfile = null;
+
+function showMessage(id,text,type="notice"){
+  $(id).innerHTML = `<div class="message ${type}">${escapeHTML(text)}</div>`;
+}
+function clearMessage(id){$(id).innerHTML="";}
+function showOnly(id){
+  ["authScreen","applicationScreen","dashboardScreen"].forEach(x=>$(x).classList.add("hidden"));
+  $(id).classList.remove("hidden");
 }
 
-function hideMessage(id) {
- $(id).classList.add("hidden");
+function showAuth(mode){
+  $("loginForm").classList.toggle("hidden",mode!=="login");
+  $("registerForm").classList.toggle("hidden",mode!=="register");
+  $("loginTab").classList.toggle("active",mode==="login");
+  $("registerTab").classList.toggle("active",mode==="register");
+  clearMessage("authMessage");
+}
+window.showAuth=showAuth;
+
+function isAdmin(){return currentProfile?.role==="admin";}
+function isApproved(){
+  return isAdmin() ||
+    (currentProfile?.role==="photographer" && currentProfile?.approval_status==="approved");
 }
 
-function showOnly(id) {
- ["welcome","auth","application","dashboard"].forEach(x =>
-  $(x).classList.toggle("hidden",x!==id));
+function showTab(tab){
+  ["overview","upload","submissions","admin"].forEach(name=>{
+    const el=name==="admin"?$("adminTabContent"):$(name+"Tab");
+    el.classList.toggle("hidden",name!==tab);
+  });
+  document.querySelectorAll("[data-tab]").forEach(b=>{
+    b.classList.toggle("active",b.dataset.tab===tab);
+  });
+  if(tab==="submissions")loadMyPhotos();
+  if(tab==="admin"&&isAdmin())loadAdminData();
+}
+window.showTab=showTab;
+
+async function initialize(){
+  try{
+    if(!window.supabase?.createClient)throw new Error("Supabase library failed to load. Refresh the page.");
+    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+    const {data,error}=await db.auth.getSession();
+    if(error)throw error;
+    if(data.session?.user){
+      currentUser=data.session.user;
+      await enterDashboard();
+    }else{
+      showOnly("authScreen");
+    }
+    db.auth.onAuthStateChange((event,session)=>{
+      if(event==="SIGNED_OUT"){
+        currentUser=null;
+        currentProfile=null;
+        showOnly("authScreen");
+      }
+    });
+  }catch(error){
+    showOnly("authScreen");
+    showMessage("authMessage",error.message,"error");
+  }
 }
 
-function showWelcome(){showOnly("welcome");}
-function showAuth(mode) {
- authMode=mode;
- showOnly("auth");
- $("authTitle").textContent=mode==="login"?"Sign in":"Create your account";
- $("nameField").classList.toggle("hidden",mode!=="register");
- $("authSubmit").textContent=mode==="login"?"Sign in":"Create account";
- $("authSwitch").innerHTML=mode==="login"
-  ? 'New photographer? <a href="#" onclick="showAuth(\'register\')">Apply here</a>'
-  : 'Already registered? <a href="#" onclick="showAuth(\'login\')">Sign in</a>';
- hideMessage("authMessage");
+async function getProfile(){
+  const {data,error}=await db.from("profiles")
+    .select("id,display_name,bio,website,role,approval_status")
+    .eq("id",currentUser.id).maybeSingle();
+  if(error)throw error;
+  if(!data)throw new Error("Your profile was not found. Contact VEYRA administration.");
+  currentProfile=data;
 }
 
-function showPanel(name) {
- document.querySelectorAll(".panel").forEach(el=>el.classList.add("hidden"));
- $(name).classList.remove("hidden");
- if(name==="submissions")loadPhotos();
- if(name==="admin"){loadApplications();loadAdminPhotos();}
+async function enterDashboard(){
+  showOnly("dashboardScreen");
+  try{
+    await getProfile();
+    $("welcomeTitle").textContent="Welcome, "+(currentProfile.display_name||currentUser.email);
+    $("profileStatus").textContent=currentProfile.role==="admin"
+      ?"Administrator account"
+      :"Contributor status: "+(currentProfile.approval_status||"pending");
+    $("profileInfo").textContent=
+      `Email: ${currentUser.email} · Role: ${currentProfile.role} · Approval: ${currentProfile.approval_status||"pending"}`;
+
+    $("adminTab").classList.toggle("hidden",!isAdmin());
+
+    if(isApproved()){
+      $("uploadRestriction").classList.add("hidden");
+      $("uploadForm").classList.remove("hidden");
+    }else{
+      $("uploadForm").classList.add("hidden");
+      $("uploadRestriction").classList.remove("hidden");
+      $("uploadRestriction").textContent="Your photographer account must be approved by VEYRA before you can upload photographs.";
+    }
+
+    await loadMyPhotos();
+    showTab("overview");
+  }catch(error){
+    showOnly("authScreen");
+    showMessage("authMessage",error.message,"error");
+  }
 }
 
-async function getProfile() {
- const {data,error}=await db.from("profiles")
-  .select("id,role,approval_status")
-  .eq("id",currentUser.id).single();
- if(error) throw error;
- return data;
-}
-
-async function enterDashboard() {
- currentUser=(await db.auth.getUser()).data.user;
- if(!currentUser) return showAuth("login");
-
- try {
-  currentProfile=await getProfile();
-  isAdmin=currentProfile.role==="admin";
-  $("greeting").textContent="Welcome, "+(currentUser.user_metadata?.full_name||currentUser.email);
-  $("accountStatus").innerHTML=
-   'Account status: <span class="status '+currentProfile.approval_status+'">'+
-   (currentProfile.approval_status||"unknown")+'</span>';
-  $("profileInfo").textContent="Email: "+currentUser.email+
-   " · Role: "+currentProfile.role+
-   " · Approval: "+currentProfile.approval_status;
-  $("adminTab").classList.toggle("hidden",!isAdmin);
-  $("logout").classList.remove("hidden");
-  showOnly("dashboard");
-  showPanel("overview");
- } catch(e) {
-  message("authMessage","Unable to load your profile: "+e.message,true);
-  showAuth("login");
- }
-}
-
-$("authForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const email=$("email").value.trim();
- const password=$("password").value;
- const btn=$("authSubmit");
- btn.disabled=true;
- try {
-  if(authMode==="login") {
-   const {error}=await db.auth.signInWithPassword({email,password});
-   if(error)throw error;
-   await enterDashboard();
-  } else {
-   const name=$("fullName").value.trim();
-   const {data,error}=await db.auth.signUp({
-    email,password,
-    options:{data:{full_name:name}}
-   });
-   if(error)throw error;
-   if(data.session) {
+// LOGIN
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  clearMessage("authMessage");
+  try{
+    const {data,error}=await db.auth.signInWithPassword({
+      email:$("loginEmail").value.trim(),
+      password:$("loginPassword").value
+    });
+    if(error)throw error;
     currentUser=data.user;
+    await enterDashboard();
+  }catch(error){showMessage("authMessage",error.message,"error");}
+});
+
+// REGISTRATION
+$("registerForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  clearMessage("authMessage");
+  const name=$("registerName").value.trim();
+  const email=$("registerEmail").value.trim().toLowerCase();
+  const password=$("registerPassword").value;
+  try{
+    const {data,error}=await db.auth.signUp({
+      email,password,
+      options:{data:{display_name:name}}
+    });
+    if(error)throw error;
+    currentUser=data.user||null;
     $("appName").value=name;
     $("appEmail").value=email;
-    showOnly("application");
-   } else {
-    message("authMessage",
-     "Registration successful. Check your email to confirm your account. Then sign in and submit your photographer application.");
-   }
-  }
- } catch(err) {
-  message("authMessage",err.message,true);
- } finally {btn.disabled=false;}
-});
-
-$("applicationForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const btn=$("applicationSubmit");
- btn.disabled=true;
- try {
-  const specialties=[...document.querySelectorAll('input[name="specialty"]:checked')]
-   .map(x=>x.value);
-  if(!specialties.length)throw Error("Select at least one specialty.");
-
-  const {error}=await db.from("contributor_applications").insert({
-   full_name:$("appName").value.trim(),
-   email:$("appEmail").value.trim().toLowerCase(),
-   country:$("country").value.trim(),
-   biography:$("biography").value.trim(),
-   experience:$("experience").value.trim(),
-   specialties,
-   portfolio_url:$("portfolio").value.trim(),
-   portfolio_image_paths:[],
-   status:"pending"
-  });
-  if(error)throw error;
-  message("applicationMessage",
-   "Your application has been submitted successfully. VEYRA will review your application. You can sign in to check your account status.");
-  $("applicationForm").reset();
- } catch(err) {
-  message("applicationMessage",err.message,true);
- } finally {btn.disabled=false;}
-});
-
-$("uploadForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!currentUser||currentProfile.approval_status!=="approved") {
-  return message("uploadMessage","Your photographer account must be approved before uploading.",true);
- }
- const files=[...$("photoFiles").files];
- if(!files.length)return;
- if(files.some(f=>f.size>15*1024*1024))
-  return message("uploadMessage","Each photograph must be under 15 MB.",true);
- if(files.some(f=>!["image/jpeg","image/png","image/webp"].includes(f.type)))
-  return message("uploadMessage","Only JPEG, PNG and WebP files are accepted.",true);
-
- const btn=$("uploadSubmit");
- btn.disabled=true;
- let completed=0;
- try {
-  for(const file of files) {
-   const id=crypto.randomUUID();
-   const ext=file.name.split(".").pop().toLowerCase();
-   const path=currentUser.id+"/"+id+"."+ext;
-
-   const {error:storageError}=await db.storage.from(BUCKET)
-    .upload(path,file,{contentType:file.type,upsert:false});
-   if(storageError)throw storageError;
-
-   const {error:insertError}=await db.from("photos").insert({
-    photographer_id:currentUser.id,
-    title:$("photoTitle").value.trim(),
-    caption:$("caption").value.trim()||null,
-    location:$("location").value.trim()||null,
-    photo_date:$("photoDate").value||null,
-    credit:$("credit").value.trim()||currentUser.user_metadata?.full_name||currentUser.email,
-    storage_path:path,
-    is_submitted:true,
-    status:"pending_review"
-   });
-
-   if(insertError) {
-    await db.storage.from(BUCKET).remove([path]);
-    throw insertError;
-   }
-   completed++;
-  }
-  message("uploadMessage",completed+" photograph(s) submitted successfully for editorial review.");
-  $("uploadForm").reset();
- } catch(err) {
-  message("uploadMessage",completed+" uploaded; error: "+err.message,true);
- } finally {btn.disabled=false;}
-});
-
-async function imageUrl(path) {
- const {data,error}=await db.storage.from(BUCKET).createSignedUrl(path,3600);
- if(error) return "";
- return data.signedUrl;
-}
-
-async function renderPhoto(photo,admin=false) {
- const url=await imageUrl(photo.storage_path);
- const div=document.createElement("div");
- div.className="photo";
- const img=document.createElement("img");
- img.alt=photo.title;
- if(url)img.src=url;
- const info=document.createElement("div");
- const title=document.createElement("strong");
- title.textContent=photo.title;
- const status=document.createElement("span");
- status.className="status "+photo.status;
- status.textContent=photo.status;
- const desc=document.createElement("p");
- desc.textContent=[photo.location,photo.photo_date,photo.credit].filter(Boolean).join(" · ");
- const caption=document.createElement("small");
- caption.textContent=photo.caption||"";
- info.append(title,document.createTextNode(" "),status,desc,caption);
- if(admin && photo.status!=="published" && photo.status!=="rejected") {
-  const controls=document.createElement("div");
-  controls.className="actions";
-  const approve=document.createElement("button");
-  approve.className="primary";
-  approve.textContent="Publish";
-  approve.onclick=()=>reviewPhoto(photo.id,"published");
-  const reject=document.createElement("button");
-  reject.className="danger";
-  reject.textContent="Reject";
-  reject.onclick=()=>reviewPhoto(photo.id,"rejected");
-  controls.append(approve,reject);
-  info.append(controls);
- }
- div.append(img,info);
- return div;
-}
-
-async function loadPhotos() {
- $("myPhotos").textContent="Loading...";
- try {
-  const {data,error}=await db.from("photos").select("*")
-   .eq("photographer_id",currentUser.id)
-   .order("created_at",{ascending:false});
-  if(error)throw error;
-  $("myPhotos").replaceChildren();
-  if(!data.length){$("myPhotos").textContent="No photographs submitted yet.";return;}
-  for(const p of data)$("myPhotos").append(await renderPhoto(p));
- } catch(e){$("myPhotos").textContent=e.message;}
-}
-
-async function loadApplications() {
- if(!isAdmin)return;
- $("applicationsList").textContent="Loading...";
- try {
-  const {data,error}=await db.from("contributor_applications")
-   .select("*").order("created_at",{ascending:false});
-  if(error)throw error;
-  $("applicationsList").replaceChildren();
-  if(!data.length){$("applicationsList").textContent="No applications.";return;}
-  for(const a of data) {
-   const card=document.createElement("div");
-   card.className="card";
-   const title=document.createElement("h2");
-   title.textContent=a.full_name;
-   const status=document.createElement("span");
-   status.className="status "+a.status;
-   status.textContent=a.status;
-   const details=document.createElement("p");
-   details.textContent=[a.email,a.country,a.experience,a.specialties?.join(", ")].join(" · ");
-   const bio=document.createElement("p");
-   bio.textContent=a.biography;
-   const link=document.createElement("a");
-   link.href=a.portfolio_url;
-   link.target="_blank";
-   link.rel="noopener";
-   link.textContent="View portfolio";
-   card.append(title,status,details,bio,link);
-   if(a.status==="pending") {
-    const controls=document.createElement("div");
-    controls.className="actions";
-    for(const decision of ["approved","rejected"]) {
-     const b=document.createElement("button");
-     b.textContent=decision==="approved"?"Approve photographer":"Reject application";
-     b.className=decision==="approved"?"primary":"danger";
-     b.onclick=()=>reviewApplication(a.id,decision);
-     controls.append(b);
+    showOnly("applicationScreen");
+    if(!data.session){
+      showMessage("applicationMessage",
+        "Account created. Check your email for confirmation if required. You can submit your application now.","notice");
     }
-    card.append(controls);
-   }
-   $("applicationsList").append(card);
+  }catch(error){showMessage("authMessage",error.message,"error");}
+});
+
+// CONTRIBUTOR APPLICATION
+$("applicationForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  clearMessage("applicationMessage");
+  const application={
+    full_name:$("appName").value.trim(),
+    email:$("appEmail").value.trim().toLowerCase(),
+    country:$("appCountry").value.trim(),
+    experience:$("appExperience").value.trim(),
+    biography:$("appBiography").value.trim(),
+    specialties:$("appSpecialties").value.split(",").map(x=>x.trim()).filter(Boolean),
+    portfolio_url:$("appPortfolio").value.trim()||null,
+    portfolio_image_paths:[],
+    status:"pending"
+  };
+  try{
+    const {error}=await db.from("contributor_applications").insert(application);
+    if(error)throw error;
+    showMessage("applicationMessage",
+      "Your application has been submitted successfully. The VEYRA editorial team will review it.","success");
+  }catch(error){
+    showMessage("applicationMessage",error.message,"error");
   }
- } catch(e){$("applicationsList").textContent=e.message;}
-}
-
-async function reviewApplication(id,decision) {
- if(!confirm("Are you sure you want to "+decision+" this application?"))return;
- try {
-  const {data,error}=await db.rpc("admin_review_veyra_application",{
-   p_application_id:id,p_decision:decision
-  });
-  if(error)throw error;
-  await loadApplications();
-  alert("Application "+decision+".");
- } catch(e){alert("Review failed: "+e.message);}
-}
-
-async function loadAdminPhotos() {
- if(!isAdmin)return;
- $("adminPhotos").textContent="Loading...";
- try {
-  const {data,error}=await db.from("photos").select("*")
-   .order("created_at",{ascending:false});
-  if(error)throw error;
-  $("adminPhotos").replaceChildren();
-  const pending=data.filter(p=>p.status==="pending_review");
-  if(!pending.length){$("adminPhotos").textContent="No photographs awaiting review.";return;}
-  for(const p of pending)$("adminPhotos").append(await renderPhoto(p,true));
- } catch(e){$("adminPhotos").textContent=e.message;}
-}
-
-async function reviewPhoto(id,decision) {
- if(!confirm("Confirm "+decision+" for this photograph?"))return;
- try {
-  const {error}=await db.from("photos")
-   .update({status:decision,is_submitted:true})
-   .eq("id",id);
-  if(error)throw error;
-  await loadAdminPhotos();
-  alert("Photograph "+decision+".");
- } catch(e){alert("Editorial review failed: "+e.message);}
-}
-
-$("logout").addEventListener("click",async()=>{
- await db.auth.signOut();
- currentUser=null;currentProfile=null;isAdmin=false;
- $("logout").classList.add("hidden");
- showWelcome();
 });
 
-db.auth.onAuthStateChange((event,session)=>{
- if(event==="SIGNED_IN" && session?.user) {
-  setTimeout(()=>enterDashboard(),0);
- }
- if(event==="SIGNED_OUT")showWelcome();
+// PHOTO UPLOAD
+$("uploadForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  clearMessage("uploadMessage");
+  if(!isApproved()){
+    showMessage("uploadMessage","Your account is not approved for uploads.","error");
+    return;
+  }
+  const files=Array.from($("photoFiles").files||[]);
+  if(!files.length){
+    showMessage("uploadMessage","Select at least one photograph.","error");
+    return;
+  }
+  for(const file of files){
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+      showMessage("uploadMessage","Only JPG, PNG and WebP images are accepted.","error");return;
+    }
+    if(file.size>MAX_FILE_SIZE){
+      showMessage("uploadMessage",file.name+" exceeds the 15 MB limit.","error");return;
+    }
+  }
+
+  const button=$("uploadButton");
+  button.disabled=true;
+  button.textContent="Uploading...";
+  let uploaded=0;
+  const failures=[];
+
+  try{
+    for(const file of files){
+      const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+      const path=`${currentUser.id}/${Date.now()}_${crypto.randomUUID()}_${safeName}`;
+      try{
+        const {error:storageError}=await db.storage.from(PHOTO_BUCKET).upload(path,file,{
+          cacheControl:"3600",upsert:false,contentType:file.type
+        });
+        if(storageError)throw storageError;
+
+        const photo={
+          photographer_id:currentUser.id,
+          title:$("photoTitle").value.trim(),
+          caption:$("photoCaption").value.trim()||null,
+          location:$("photoLocation").value.trim()||null,
+          photo_date:$("photoDate").value||null,
+          credit:$("photoCredit").value.trim(),
+          storage_path:path,
+          is_submitted:true,
+          status:"pending_review"
+        };
+        const {error:insertError}=await db.from("photos").insert(photo);
+        if(insertError){
+          await db.storage.from(PHOTO_BUCKET).remove([path]);
+          throw insertError;
+        }
+        uploaded++;
+      }catch(error){failures.push(file.name+": "+error.message);}
+    }
+
+    if(uploaded){
+      showMessage("uploadMessage",uploaded+" photograph(s) successfully submitted for editorial review.","success");
+      $("uploadForm").reset();
+      await loadMyPhotos();
+    }
+    if(failures.length){
+      showMessage("uploadMessage",uploaded+" uploaded. Errors: "+failures.join(" | "),uploaded?"notice":"error");
+    }
+  }finally{
+    button.disabled=false;
+    button.textContent="Upload and submit for review";
+  }
 });
 
-(async()=>{
- const {data}=await db.auth.getSession();
- if(data.session)await enterDashboard();
+async function signedUrl(path){
+  const {data,error}=await db.storage.from(PHOTO_BUCKET).createSignedUrl(path,3600);
+  if(error)throw error;
+  return data.signedUrl;
+}
+
+// PHOTOGRAPHER SUBMISSIONS
+async function loadMyPhotos(){
+  if(!currentUser)return;
+  try{
+    const {data,error}=await db.from("photos")
+      .select("id,title,caption,location,photo_date,credit,storage_path,status,created_at")
+      .eq("photographer_id",currentUser.id)
+      .order("created_at",{ascending:false});
+    if(error)throw error;
+
+    const photos=data||[];
+    $("statTotal").textContent=photos.length;
+    $("statPending").textContent=photos.filter(p=>p.status==="pending_review").length;
+    $("statPublished").textContent=photos.filter(p=>p.status==="published").length;
+
+    if(!photos.length){
+      $("myPhotos").innerHTML='<div class="empty">You have not submitted any photographs yet.</div>';
+      return;
+    }
+
+    const cards=await Promise.all(photos.map(async p=>{
+      let url="";
+      try{url=await signedUrl(p.storage_path);}catch(_){}
+      return `<div class="photo-card">
+        ${url?`<img src="${url}" alt="${escapeHTML(p.title)}">`:""}
+        <div class="photo-info">
+          <h3>${escapeHTML(p.title)}</h3>
+          <p>${escapeHTML(p.location||"Location not specified")}</p>
+          <span class="status ${escapeHTML(p.status)}">${escapeHTML(p.status)}</span>
+        </div>
+      </div>`;
+    }));
+    $("myPhotos").innerHTML=`<div class="photo-grid">${cards.join("")}</div>`;
+  }catch(error){
+    $("myPhotos").innerHTML=`<div class="message error">${escapeHTML(error.message)}</div>`;
+  }
+}
+
+// ADMIN APPLICATIONS
+async function loadAdminData(){
+  if(!isAdmin())return;
+  await Promise.all([loadAdminApplications(),loadAdminPhotos()]);
+}
+
+async function loadAdminApplications(){
+  const container=$("adminApplications");
+  container.innerHTML='<div class="empty">Loading applications...</div>';
+  try{
+    const {data,error}=await db.from("contributor_applications")
+      .select("*").order("created_at",{ascending:false});
+    if(error)throw error;
+    if(!data?.length){
+      container.innerHTML='<div class="empty">No applications yet.</div>';return;
+    }
+    container.innerHTML=data.map(app=>`
+      <div class="item">
+        <div class="item-top">
+          <div><h3>${escapeHTML(app.full_name)}</h3>
+          <p>${escapeHTML(app.email)} · ${escapeHTML(app.country)}</p></div>
+          <span class="status ${escapeHTML(app.status)}">${escapeHTML(app.status)}</span>
+        </div>
+        <p><b>Experience:</b> ${escapeHTML(app.experience)}</p>
+        <p><b>Biography:</b> ${escapeHTML(app.biography)}</p>
+        <p><b>Specialties:</b> ${escapeHTML(Array.isArray(app.specialties)?app.specialties.join(", "):app.specialties)}</p>
+        ${app.portfolio_url?`<p><a href="${escapeHTML(app.portfolio_url)}" target="_blank" rel="noopener" style="color:var(--green)">View portfolio</a></p>`:""}
+        ${app.status==="pending"?`<div class="actions">
+          <button class="primary" onclick="reviewApplication('${app.id}','approved')">Approve</button>
+          <button class="danger" onclick="reviewApplication('${app.id}','rejected')">Reject</button>
+        </div>`:""}
+      </div>`).join("");
+  }catch(error){
+    container.innerHTML=`<div class="message error">${escapeHTML(error.message)}</div>`;
+  }
+}
+
+window.reviewApplication=async(id,decision)=>{
+  if(!isAdmin())return;
+  if(!confirm("Are you sure you want to "+decision+" this application?"))return;
+  try{
+    const {data,error}=await db.rpc("admin_review_veyra_application",{
+      p_application_id:id,p_decision:decision
+    });
+    if(error)throw error;
+    if(data?.success===false)throw new Error(data.error||"Review failed.");
+    await loadAdminApplications();
+    alert("Application "+decision+".");
+  }catch(error){
+    alert("Application review failed: "+error.message);
+  }
+};
+
+// ADMIN PHOTO REVIEW
+async function loadAdminPhotos(){
+  const container=$("adminPhotos");
+  container.innerHTML='<div class="empty">Loading photographs...</div>';
+  try{
+    const {data,error}=await db.from("photos")
+      .select("id,photographer_id,title,caption,location,photo_date,credit,storage_path,status,created_at")
+      .order("created_at",{ascending:false});
+    if(error)throw error;
+    if(!data?.length){
+      container.innerHTML='<div class="empty">No photographs submitted yet.</div>';return;
+    }
+
+    const cards=await Promise.all(data.map(async p=>{
+      let url="";
+      try{url=await signedUrl(p.storage_path);}catch(_){}
+      return `<div class="photo-card">
+        ${url?`<img src="${url}" alt="${escapeHTML(p.title)}">`:""}
+        <div class="photo-info">
+          <h3>${escapeHTML(p.title)}</h3>
+          <p>${escapeHTML(p.caption||"")}</p>
+          <p>${escapeHTML(p.location||"Location not specified")} · ${escapeHTML(p.credit||"")}</p>
+          <span class="status ${escapeHTML(p.status)}">${escapeHTML(p.status)}</span>
+          ${p.status!=="published"?`<div class="actions">
+            <button class="primary" onclick="reviewPhoto('${p.id}','published')">Publish</button>
+            <button class="danger" onclick="reviewPhoto('${p.id}','rejected')">Reject</button>
+          </div>`:`<div class="actions">
+            <button class="secondary" onclick="reviewPhoto('${p.id}','pending_review')">Unpublish / return to review</button>
+          </div>`}
+        </div>
+      </div>`;
+    }));
+    container.innerHTML=`<div class="photo-grid">${cards.join("")}</div>`;
+  }catch(error){
+    container.innerHTML=`<div class="message error">${escapeHTML(error.message)}</div>`;
+  }
+}
+
+window.reviewPhoto=async(id,status)=>{
+  if(!isAdmin())return;
+  if(!confirm("Change photograph status to "+status+"?"))return;
+  try{
+    const {error}=await db.from("photos")
+      .update({status,is_submitted:status!=="draft"})
+      .eq("id",id);
+    if(error)throw error;
+    await loadAdminPhotos();
+    await loadMyPhotos();
+    alert("Photograph status changed to "+status+".");
+  }catch(error){
+    alert("Could not update photograph: "+error.message);
+  }
+};
+
+// LOGOUT
+async function logout(){
+  if(db)await db.auth.signOut();
+  currentUser=null;
+  currentProfile=null;
+  showOnly("authScreen");
+  showAuth("login");
+}
+window.logout=logout;
+
+initialize();
 })();
 </script>
 </body>
