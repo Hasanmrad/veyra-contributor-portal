@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VEYRA | Contributor Portal</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root {
   --bg:#101411;--panel:#191f1b;--panel2:#222a24;
@@ -15,7 +16,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%}
-.brand{font-size:25px;font-weight:800;letter-spacing:5px}.brand span{color:var(--green)}
+.brand{font-size:25px;font-weight:800;letter-spacing:5px}
+.brand span{color:var(--green)}
 button,input,textarea,select{font:inherit}
 button{border:0;border-radius:8px;padding:12px 16px;font-weight:700;cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
@@ -60,9 +62,19 @@ input:focus,textarea:focus{border-color:var(--green)}
 .actions button{flex:1}
 .empty{padding:30px;text-align:center;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
 .footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
-@media(max-width:650px){.grid,.stats{grid-template-columns:1fr}.container{margin-top:25px}.panel{padding:18px}}
+.queue-card{border:1px solid var(--line);border-radius:12px;padding:22px;background:#151a17}
+.queue-number{color:var(--green);font-size:13px;font-weight:bold;margin-bottom:15px}
+.history-section{margin-top:12px}
+a{color:var(--green)}
+@media(max-width:650px){
+  .grid,.stats{grid-template-columns:1fr}
+  .container{margin-top:25px}
+  .panel{padding:18px}
+  header{padding:0 4%}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -70,14 +82,17 @@ input:focus,textarea:focus{border-color:var(--green)}
   <div id="headerActions"></div>
 </header>
 
+<!-- AUTHENTICATION -->
 <section id="authScreen" class="auth">
   <div class="panel">
     <h1>Contribute to VEYRA.</h1>
     <p>Join our international network of photographers and photojournalists. Submit your work and become part of VEYRA.</p>
+
     <div class="tabs">
       <button class="tab active" id="loginTab" onclick="showAuth('login')">Login</button>
       <button class="tab" id="registerTab" onclick="showAuth('register')">Create account</button>
     </div>
+
     <form id="loginForm">
       <label>Email address</label>
       <input id="loginEmail" type="email" required autocomplete="email">
@@ -85,6 +100,7 @@ input:focus,textarea:focus{border-color:var(--green)}
       <input id="loginPassword" type="password" required autocomplete="current-password">
       <button class="primary" style="width:100%;margin-top:20px">Login</button>
     </form>
+
     <form id="registerForm" class="hidden">
       <label>Full name</label>
       <input id="registerName" required>
@@ -94,37 +110,50 @@ input:focus,textarea:focus{border-color:var(--green)}
       <input id="registerPassword" type="password" minlength="8" required autocomplete="new-password">
       <button class="primary" style="width:100%;margin-top:20px">Create account</button>
     </form>
+
     <div id="authMessage"></div>
   </div>
 </section>
 
+<!-- APPLICATION FORM -->
 <section id="applicationScreen" class="auth hidden">
   <div class="panel">
     <h1>Contributor application</h1>
     <p>Introduce yourself and tell our editorial team about your photography experience.</p>
+
     <form id="applicationForm">
       <label>Full name</label>
       <input id="appName" required>
+
       <label>Email address</label>
       <input id="appEmail" type="email" required>
+
       <label>Country</label>
       <input id="appCountry" required>
+
       <label>Photography experience</label>
       <input id="appExperience" placeholder="e.g. 5 years freelance photojournalism" required>
+
       <label>Biography</label>
       <textarea id="appBiography" required></textarea>
+
       <label>Specialties (separate with commas)</label>
       <input id="appSpecialties" placeholder="Photojournalism, documentary, environment" required>
+
       <label>Portfolio website (optional)</label>
       <input id="appPortfolio" type="url" placeholder="https://">
+
       <button class="primary" style="width:100%;margin-top:20px">Submit application</button>
     </form>
+
     <div id="applicationMessage"></div>
     <button class="secondary" style="width:100%;margin-top:12px" onclick="logout()">Back to login</button>
   </div>
 </section>
 
+<!-- DASHBOARD -->
 <section id="dashboardScreen" class="container hidden">
+
   <div class="between">
     <div>
       <p style="margin:0">CONTRIBUTOR WORKSPACE</p>
@@ -141,42 +170,60 @@ input:focus,textarea:focus{border-color:var(--green)}
     <button class="tab hidden" id="adminTab" data-tab="admin" onclick="showTab('admin')">Admin panel</button>
   </div>
 
+  <!-- OVERVIEW -->
   <div id="overviewTab">
     <div class="stats">
       <div class="stat"><strong id="statTotal">0</strong><span class="muted">My submissions</span></div>
       <div class="stat"><strong id="statPending">0</strong><span class="muted">Under review</span></div>
       <div class="stat"><strong id="statPublished">0</strong><span class="muted">Published</span></div>
     </div>
+
     <div class="panel" style="margin-top:20px">
       <h2>Contributor information</h2>
       <p id="profileInfo">Loading...</p>
     </div>
   </div>
 
+  <!-- UPLOAD -->
   <div id="uploadTab" class="hidden">
     <div class="panel">
       <h2>Submit photographs</h2>
       <p>Upload original photographs for editorial review. JPG, PNG and WebP formats are accepted. Maximum 15 MB per photograph.</p>
+
       <div id="uploadRestriction" class="message notice hidden"></div>
+
       <form id="uploadForm">
         <label>Photo title</label>
         <input id="photoTitle" required>
+
         <label>Caption / description</label>
         <textarea id="photoCaption"></textarea>
+
         <div class="grid">
-          <div><label>Location</label><input id="photoLocation" placeholder="City, country"></div>
-          <div><label>Date photographed</label><input id="photoDate" type="date"></div>
+          <div>
+            <label>Location</label>
+            <input id="photoLocation" placeholder="City, country">
+          </div>
+          <div>
+            <label>Date photographed</label>
+            <input id="photoDate" type="date">
+          </div>
         </div>
+
         <label>Photographer credit</label>
         <input id="photoCredit" required>
+
         <label>Select photographs</label>
         <input id="photoFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+
         <button class="primary" id="uploadButton" style="width:100%;margin-top:18px">Upload and submit for review</button>
       </form>
+
       <div id="uploadMessage"></div>
     </div>
   </div>
 
+  <!-- SUBMISSIONS -->
   <div id="submissionsTab" class="hidden">
     <div class="panel">
       <h2>My photographs</h2>
@@ -184,15 +231,46 @@ input:focus,textarea:focus{border-color:var(--green)}
     </div>
   </div>
 
+  <!-- ADMIN -->
   <div id="adminTabContent" class="hidden">
+
     <div class="panel">
-      <h2>Contributor applications</h2>
-      <div id="adminApplications"><div class="empty">Loading...</div></div>
+      <div class="between">
+        <div>
+          <h2>Pending Applications</h2>
+          <p>Review contributor applications one at a time.</p>
+        </div>
+        <span class="status pending" id="pendingCount">0 pending</span>
+      </div>
+
+      <div id="adminApplications">
+        <div class="empty">Loading applications...</div>
+      </div>
     </div>
+
+    <div class="panel">
+      <h2>Approved Applications</h2>
+      <p>Previously approved contributors.</p>
+      <div id="approvedApplications">
+        <div class="empty">Loading...</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Rejected Applications</h2>
+      <p>Previously rejected applications.</p>
+      <div id="rejectedApplications">
+        <div class="empty">Loading...</div>
+      </div>
+    </div>
+
     <div class="panel">
       <h2>Photo editorial review</h2>
-      <div id="adminPhotos"><div class="empty">Loading...</div></div>
+      <div id="adminPhotos">
+        <div class="empty">Loading...</div>
+      </div>
     </div>
+
   </div>
 </section>
 
@@ -202,27 +280,46 @@ input:focus,textarea:focus{border-color:var(--green)}
 (() => {
 "use strict";
 
-// YOUR SUPABASE PROJECT
+// ==========================================
+// SUPABASE CONFIGURATION
+// ==========================================
+
 const SUPABASE_URL = "https://bwvyxwjgtypsikgmmbay.supabase.co";
 const SUPABASE_KEY = "sb_publishable_PO5pLdr3qLXCPR97p-OYHA_2HZlCFro";
 const PHOTO_BUCKET = "veyra-photos";
 const MAX_FILE_SIZE = 15 * 1024 * 1024;
 
 const $ = id => document.getElementById(id);
+
 const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
 }[c]));
 
 let db;
 let currentUser = null;
 let currentProfile = null;
+let reviewingApplication = false;
+
+// ==========================================
+// GENERAL FUNCTIONS
+// ==========================================
 
 function showMessage(id,text,type="notice"){
   $(id).innerHTML = `<div class="message ${type}">${escapeHTML(text)}</div>`;
 }
-function clearMessage(id){$(id).innerHTML="";}
+
+function clearMessage(id){
+  $(id).innerHTML = "";
+}
+
 function showOnly(id){
-  ["authScreen","applicationScreen","dashboardScreen"].forEach(x=>$(x).classList.add("hidden"));
+  ["authScreen","applicationScreen","dashboardScreen"].forEach(x=>{
+    $(x).classList.add("hidden");
+  });
   $(id).classList.remove("hidden");
 }
 
@@ -233,390 +330,1045 @@ function showAuth(mode){
   $("registerTab").classList.toggle("active",mode==="register");
   clearMessage("authMessage");
 }
-window.showAuth=showAuth;
+window.showAuth = showAuth;
 
-function isAdmin(){return currentProfile?.role==="admin";}
-function isApproved(){
-  return isAdmin() ||
-    (currentProfile?.role==="photographer" && currentProfile?.approval_status==="approved");
+function isAdmin(){
+  return currentProfile?.role === "admin";
 }
 
+function isApproved(){
+  return isAdmin() ||
+    (
+      currentProfile?.role === "photographer" &&
+      currentProfile?.approval_status === "approved"
+    );
+}
+
+// ==========================================
+// NAVIGATION
+// ==========================================
+
 function showTab(tab){
+
   ["overview","upload","submissions","admin"].forEach(name=>{
-    const el=name==="admin"?$("adminTabContent"):$(name+"Tab");
+    const el = name==="admin"
+      ? $("adminTabContent")
+      : $(name+"Tab");
+
     el.classList.toggle("hidden",name!==tab);
   });
+
   document.querySelectorAll("[data-tab]").forEach(b=>{
     b.classList.toggle("active",b.dataset.tab===tab);
   });
-  if(tab==="submissions")loadMyPhotos();
-  if(tab==="admin"&&isAdmin())loadAdminData();
+
+  if(tab==="submissions") loadMyPhotos();
+
+  if(tab==="admin" && isAdmin()) loadAdminData();
 }
-window.showTab=showTab;
+window.showTab = showTab;
+
+// ==========================================
+// INITIALIZATION
+// ==========================================
 
 async function initialize(){
+
   try{
-    if(!window.supabase?.createClient)throw new Error("Supabase library failed to load. Refresh the page.");
-    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-    const {data,error}=await db.auth.getSession();
-    if(error)throw error;
-    if(data.session?.user){
-      currentUser=data.session.user;
-      await enterDashboard();
-    }else{
-      showOnly("authScreen");
+
+    if(!window.supabase?.createClient){
+      throw new Error("Supabase library failed to load. Refresh the page.");
     }
+
+    db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const {data,error} = await db.auth.getSession();
+
+    if(error) throw error;
+
+    if(data.session?.user){
+
+      currentUser = data.session.user;
+      await enterDashboard();
+
+    }else{
+
+      showOnly("authScreen");
+
+    }
+
     db.auth.onAuthStateChange((event,session)=>{
+
       if(event==="SIGNED_OUT"){
-        currentUser=null;
-        currentProfile=null;
+
+        currentUser = null;
+        currentProfile = null;
         showOnly("authScreen");
+
       }
+
     });
+
   }catch(error){
+
     showOnly("authScreen");
     showMessage("authMessage",error.message,"error");
+
   }
 }
 
+// ==========================================
+// PROFILE
+// ==========================================
+
 async function getProfile(){
-  const {data,error}=await db.from("profiles")
+
+  const {data,error} = await db
+    .from("profiles")
     .select("id,display_name,bio,website,role,approval_status")
-    .eq("id",currentUser.id).maybeSingle();
-  if(error)throw error;
-  if(!data)throw new Error("Your profile was not found. Contact VEYRA administration.");
-  currentProfile=data;
+    .eq("id",currentUser.id)
+    .maybeSingle();
+
+  if(error) throw error;
+
+  if(!data){
+    throw new Error("Your profile was not found. Contact VEYRA administration.");
+  }
+
+  currentProfile = data;
 }
 
 async function enterDashboard(){
+
   showOnly("dashboardScreen");
+
   try{
+
     await getProfile();
-    $("welcomeTitle").textContent="Welcome, "+(currentProfile.display_name||currentUser.email);
-    $("profileStatus").textContent=currentProfile.role==="admin"
-      ?"Administrator account"
-      :"Contributor status: "+(currentProfile.approval_status||"pending");
-    $("profileInfo").textContent=
-      `Email: ${currentUser.email} · Role: ${currentProfile.role} · Approval: ${currentProfile.approval_status||"pending"}`;
+
+    $("welcomeTitle").textContent =
+      "Welcome, " +
+      (currentProfile.display_name || currentUser.email);
+
+    $("profileStatus").textContent =
+      currentProfile.role==="admin"
+        ? "Administrator account"
+        : "Contributor status: " + (currentProfile.approval_status || "pending");
+
+    $("profileInfo").textContent =
+      `Email: ${currentUser.email} · Role: ${currentProfile.role} · Approval: ${currentProfile.approval_status || "pending"}`;
 
     $("adminTab").classList.toggle("hidden",!isAdmin());
 
     if(isApproved()){
+
       $("uploadRestriction").classList.add("hidden");
       $("uploadForm").classList.remove("hidden");
+
     }else{
+
       $("uploadForm").classList.add("hidden");
       $("uploadRestriction").classList.remove("hidden");
-      $("uploadRestriction").textContent="Your photographer account must be approved by VEYRA before you can upload photographs.";
+
+      $("uploadRestriction").textContent =
+        "Your photographer account must be approved by VEYRA before you can upload photographs.";
+
     }
 
     await loadMyPhotos();
     showTab("overview");
+
   }catch(error){
+
     showOnly("authScreen");
     showMessage("authMessage",error.message,"error");
+
   }
 }
 
+// ==========================================
 // LOGIN
+// ==========================================
+
 $("loginForm").addEventListener("submit",async e=>{
+
   e.preventDefault();
   clearMessage("authMessage");
+
   try{
-    const {data,error}=await db.auth.signInWithPassword({
+
+    const {data,error} = await db.auth.signInWithPassword({
       email:$("loginEmail").value.trim(),
       password:$("loginPassword").value
     });
-    if(error)throw error;
-    currentUser=data.user;
+
+    if(error) throw error;
+
+    currentUser = data.user;
     await enterDashboard();
-  }catch(error){showMessage("authMessage",error.message,"error");}
+
+  }catch(error){
+
+    showMessage("authMessage",error.message,"error");
+
+  }
+
 });
 
+// ==========================================
 // REGISTRATION
+// ==========================================
+
 $("registerForm").addEventListener("submit",async e=>{
+
   e.preventDefault();
   clearMessage("authMessage");
-  const name=$("registerName").value.trim();
-  const email=$("registerEmail").value.trim().toLowerCase();
-  const password=$("registerPassword").value;
+
+  const name = $("registerName").value.trim();
+  const email = $("registerEmail").value.trim().toLowerCase();
+  const password = $("registerPassword").value;
+
   try{
-    const {data,error}=await db.auth.signUp({
-      email,password,
-      options:{data:{display_name:name}}
+
+    const {data,error} = await db.auth.signUp({
+      email,
+      password,
+      options:{
+        data:{display_name:name}
+      }
     });
-    if(error)throw error;
-    currentUser=data.user||null;
-    $("appName").value=name;
-    $("appEmail").value=email;
+
+    if(error) throw error;
+
+    currentUser = data.user || null;
+
+    $("appName").value = name;
+    $("appEmail").value = email;
+
     showOnly("applicationScreen");
+
     if(!data.session){
-      showMessage("applicationMessage",
-        "Account created. Check your email for confirmation if required. You can submit your application now.","notice");
+
+      showMessage(
+        "applicationMessage",
+        "Account created. Check your email for confirmation if required. You can submit your application now.",
+        "notice"
+      );
+
     }
-  }catch(error){showMessage("authMessage",error.message,"error");}
+
+  }catch(error){
+
+    showMessage("authMessage",error.message,"error");
+
+  }
+
 });
 
+// ==========================================
 // CONTRIBUTOR APPLICATION
+// ==========================================
+
 $("applicationForm").addEventListener("submit",async e=>{
+
   e.preventDefault();
   clearMessage("applicationMessage");
-  const application={
+
+  const application = {
     full_name:$("appName").value.trim(),
     email:$("appEmail").value.trim().toLowerCase(),
     country:$("appCountry").value.trim(),
     experience:$("appExperience").value.trim(),
     biography:$("appBiography").value.trim(),
-    specialties:$("appSpecialties").value.split(",").map(x=>x.trim()).filter(Boolean),
-    portfolio_url:$("appPortfolio").value.trim()||null,
+    specialties:$("appSpecialties").value
+      .split(",")
+      .map(x=>x.trim())
+      .filter(Boolean),
+    portfolio_url:$("appPortfolio").value.trim() || null,
     portfolio_image_paths:[],
     status:"pending"
   };
+
   try{
-    const {error}=await db.from("contributor_applications").insert(application);
-    if(error)throw error;
-    showMessage("applicationMessage",
-      "Your application has been submitted successfully. The VEYRA editorial team will review it.","success");
+
+    const {error} = await db
+      .from("contributor_applications")
+      .insert(application);
+
+    if(error) throw error;
+
+    showMessage(
+      "applicationMessage",
+      "Your application has been submitted successfully. The VEYRA editorial team will review it.",
+      "success"
+    );
+
   }catch(error){
+
     showMessage("applicationMessage",error.message,"error");
+
   }
+
 });
 
+// ==========================================
 // PHOTO UPLOAD
+// ==========================================
+
 $("uploadForm").addEventListener("submit",async e=>{
+
   e.preventDefault();
   clearMessage("uploadMessage");
+
   if(!isApproved()){
-    showMessage("uploadMessage","Your account is not approved for uploads.","error");
+
+    showMessage(
+      "uploadMessage",
+      "Your account is not approved for uploads.",
+      "error"
+    );
+
     return;
+
   }
-  const files=Array.from($("photoFiles").files||[]);
+
+  const files = Array.from($("photoFiles").files || []);
+
   if(!files.length){
+
     showMessage("uploadMessage","Select at least one photograph.","error");
     return;
-  }
-  for(const file of files){
-    if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-      showMessage("uploadMessage","Only JPG, PNG and WebP images are accepted.","error");return;
-    }
-    if(file.size>MAX_FILE_SIZE){
-      showMessage("uploadMessage",file.name+" exceeds the 15 MB limit.","error");return;
-    }
+
   }
 
-  const button=$("uploadButton");
-  button.disabled=true;
-  button.textContent="Uploading...";
-  let uploaded=0;
-  const failures=[];
+  for(const file of files){
+
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+
+      showMessage("uploadMessage","Only JPG, PNG and WebP images are accepted.","error");
+      return;
+
+    }
+
+    if(file.size > MAX_FILE_SIZE){
+
+      showMessage("uploadMessage",file.name+" exceeds the 15 MB limit.","error");
+      return;
+
+    }
+
+  }
+
+  const button = $("uploadButton");
+
+  button.disabled = true;
+  button.textContent = "Uploading...";
+
+  let uploaded = 0;
+  const failures = [];
 
   try{
-    for(const file of files){
-      const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-      const path=`${currentUser.id}/${Date.now()}_${crypto.randomUUID()}_${safeName}`;
-      try{
-        const {error:storageError}=await db.storage.from(PHOTO_BUCKET).upload(path,file,{
-          cacheControl:"3600",upsert:false,contentType:file.type
-        });
-        if(storageError)throw storageError;
 
-        const photo={
+    for(const file of files){
+
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+
+      const path =
+        `${currentUser.id}/${Date.now()}_${crypto.randomUUID()}_${safeName}`;
+
+      try{
+
+        const {error:storageError} = await db
+          .storage
+          .from(PHOTO_BUCKET)
+          .upload(path,file,{
+            cacheControl:"3600",
+            upsert:false,
+            contentType:file.type
+          });
+
+        if(storageError) throw storageError;
+
+        const photo = {
           photographer_id:currentUser.id,
           title:$("photoTitle").value.trim(),
-          caption:$("photoCaption").value.trim()||null,
-          location:$("photoLocation").value.trim()||null,
-          photo_date:$("photoDate").value||null,
+          caption:$("photoCaption").value.trim() || null,
+          location:$("photoLocation").value.trim() || null,
+          photo_date:$("photoDate").value || null,
           credit:$("photoCredit").value.trim(),
           storage_path:path,
           is_submitted:true,
           status:"pending_review"
         };
-        const {error:insertError}=await db.from("photos").insert(photo);
+
+        const {error:insertError} = await db
+          .from("photos")
+          .insert(photo);
+
         if(insertError){
+
           await db.storage.from(PHOTO_BUCKET).remove([path]);
           throw insertError;
+
         }
+
         uploaded++;
-      }catch(error){failures.push(file.name+": "+error.message);}
+
+      }catch(error){
+
+        failures.push(file.name+": "+error.message);
+
+      }
+
     }
 
     if(uploaded){
-      showMessage("uploadMessage",uploaded+" photograph(s) successfully submitted for editorial review.","success");
+
+      showMessage(
+        "uploadMessage",
+        uploaded+" photograph(s) successfully submitted for editorial review.",
+        "success"
+      );
+
       $("uploadForm").reset();
+
       await loadMyPhotos();
+
     }
+
     if(failures.length){
-      showMessage("uploadMessage",uploaded+" uploaded. Errors: "+failures.join(" | "),uploaded?"notice":"error");
+
+      showMessage(
+        "uploadMessage",
+        uploaded+" uploaded. Errors: "+failures.join(" | "),
+        uploaded ? "notice" : "error"
+      );
+
     }
+
   }finally{
-    button.disabled=false;
-    button.textContent="Upload and submit for review";
+
+    button.disabled = false;
+    button.textContent = "Upload and submit for review";
+
   }
+
 });
 
+// ==========================================
+// SIGNED PHOTO URL
+// ==========================================
+
 async function signedUrl(path){
-  const {data,error}=await db.storage.from(PHOTO_BUCKET).createSignedUrl(path,3600);
-  if(error)throw error;
+
+  const {data,error} = await db
+    .storage
+    .from(PHOTO_BUCKET)
+    .createSignedUrl(path,3600);
+
+  if(error) throw error;
+
   return data.signedUrl;
 }
 
-// PHOTOGRAPHER SUBMISSIONS
+// ==========================================
+// CONTRIBUTOR PHOTOS
+// ==========================================
+
 async function loadMyPhotos(){
-  if(!currentUser)return;
+
+  if(!currentUser) return;
+
   try{
-    const {data,error}=await db.from("photos")
+
+    const {data,error} = await db
+      .from("photos")
       .select("id,title,caption,location,photo_date,credit,storage_path,status,created_at")
       .eq("photographer_id",currentUser.id)
       .order("created_at",{ascending:false});
-    if(error)throw error;
 
-    const photos=data||[];
-    $("statTotal").textContent=photos.length;
-    $("statPending").textContent=photos.filter(p=>p.status==="pending_review").length;
-    $("statPublished").textContent=photos.filter(p=>p.status==="published").length;
+    if(error) throw error;
+
+    const photos = data || [];
+
+    $("statTotal").textContent = photos.length;
+
+    $("statPending").textContent =
+      photos.filter(p=>p.status==="pending_review").length;
+
+    $("statPublished").textContent =
+      photos.filter(p=>p.status==="published").length;
 
     if(!photos.length){
-      $("myPhotos").innerHTML='<div class="empty">You have not submitted any photographs yet.</div>';
+
+      $("myPhotos").innerHTML =
+        '<div class="empty">You have not submitted any photographs yet.</div>';
+
       return;
+
     }
 
-    const cards=await Promise.all(photos.map(async p=>{
-      let url="";
-      try{url=await signedUrl(p.storage_path);}catch(_){}
-      return `<div class="photo-card">
-        ${url?`<img src="${url}" alt="${escapeHTML(p.title)}">`:""}
-        <div class="photo-info">
-          <h3>${escapeHTML(p.title)}</h3>
-          <p>${escapeHTML(p.location||"Location not specified")}</p>
-          <span class="status ${escapeHTML(p.status)}">${escapeHTML(p.status)}</span>
+    const cards = await Promise.all(photos.map(async p=>{
+
+      let url = "";
+
+      try{
+        url = await signedUrl(p.storage_path);
+      }catch(_){}
+
+      return `
+        <div class="photo-card">
+
+          ${url ? `<img src="${url}" alt="${escapeHTML(p.title)}">` : ""}
+
+          <div class="photo-info">
+
+            <h3>${escapeHTML(p.title)}</h3>
+
+            <p>${escapeHTML(p.location || "Location not specified")}</p>
+
+            <span class="status ${escapeHTML(p.status)}">
+              ${escapeHTML(p.status)}
+            </span>
+
+          </div>
         </div>
-      </div>`;
+      `;
+
     }));
-    $("myPhotos").innerHTML=`<div class="photo-grid">${cards.join("")}</div>`;
+
+    $("myPhotos").innerHTML =
+      `<div class="photo-grid">${cards.join("")}</div>`;
+
   }catch(error){
-    $("myPhotos").innerHTML=`<div class="message error">${escapeHTML(error.message)}</div>`;
+
+    $("myPhotos").innerHTML =
+      `<div class="message error">${escapeHTML(error.message)}</div>`;
+
   }
+
 }
 
-// ADMIN APPLICATIONS
+// ==========================================
+// ADMIN DASHBOARD
+// ==========================================
+
 async function loadAdminData(){
-  if(!isAdmin())return;
-  await Promise.all([loadAdminApplications(),loadAdminPhotos()]);
+
+  if(!isAdmin()) return;
+
+  await Promise.all([
+    loadAdminApplications(),
+    loadAdminPhotos()
+  ]);
+
 }
+
+// ==========================================
+// APPLICATION REVIEW QUEUE
+// ==========================================
 
 async function loadAdminApplications(){
-  const container=$("adminApplications");
-  container.innerHTML='<div class="empty">Loading applications...</div>';
-  try{
-    const {data,error}=await db.from("contributor_applications")
-      .select("*").order("created_at",{ascending:false});
-    if(error)throw error;
-    if(!data?.length){
-      container.innerHTML='<div class="empty">No applications yet.</div>';return;
-    }
-    container.innerHTML=data.map(app=>`
-      <div class="item">
-        <div class="item-top">
-          <div><h3>${escapeHTML(app.full_name)}</h3>
-          <p>${escapeHTML(app.email)} · ${escapeHTML(app.country)}</p></div>
-          <span class="status ${escapeHTML(app.status)}">${escapeHTML(app.status)}</span>
-        </div>
-        <p><b>Experience:</b> ${escapeHTML(app.experience)}</p>
-        <p><b>Biography:</b> ${escapeHTML(app.biography)}</p>
-        <p><b>Specialties:</b> ${escapeHTML(Array.isArray(app.specialties)?app.specialties.join(", "):app.specialties)}</p>
-        ${app.portfolio_url?`<p><a href="${escapeHTML(app.portfolio_url)}" target="_blank" rel="noopener" style="color:var(--green)">View portfolio</a></p>`:""}
-        ${app.status==="pending"?`<div class="actions">
-          <button class="primary" onclick="reviewApplication('${app.id}','approved')">Approve</button>
-          <button class="danger" onclick="reviewApplication('${app.id}','rejected')">Reject</button>
-        </div>`:""}
-      </div>`).join("");
-  }catch(error){
-    container.innerHTML=`<div class="message error">${escapeHTML(error.message)}</div>`;
-  }
+
+  if(!isAdmin()) return;
+
+  await Promise.all([
+    loadPendingApplication(),
+    loadApplicationHistory("approved"),
+    loadApplicationHistory("rejected")
+  ]);
+
 }
 
-window.reviewApplication=async(id,decision)=>{
-  if(!isAdmin())return;
-  if(!confirm("Are you sure you want to "+decision+" this application?"))return;
+// ==========================================
+// SHOW ONLY THE NEXT PENDING APPLICANT
+// ==========================================
+
+async function loadPendingApplication(){
+
+  const container = $("adminApplications");
+
+  container.innerHTML =
+    '<div class="empty">Loading next applicant...</div>';
+
   try{
-    const {data,error}=await db.rpc("admin_review_veyra_application",{
-      p_application_id:id,p_decision:decision
-    });
-    if(error)throw error;
-    if(data?.success===false)throw new Error(data.error||"Review failed.");
-    await loadAdminApplications();
-    alert("Application "+decision+".");
+
+    const {data,error} = await db
+      .from("contributor_applications")
+      .select("*")
+      .eq("status","pending")
+      .order("created_at",{ascending:true});
+
+    if(error) throw error;
+
+    const applications = data || [];
+
+    $("pendingCount").textContent =
+      applications.length + " pending";
+
+    if(!applications.length){
+
+      container.innerHTML = `
+        <div class="empty">
+          <h3>All applications reviewed!</h3>
+          <p>There are currently no pending contributor applications.</p>
+        </div>
+      `;
+
+      return;
+
+    }
+
+    // The oldest pending application appears first.
+    const app = applications[0];
+
+    container.innerHTML = `
+
+      <div class="queue-card">
+
+        <div class="queue-number">
+          NEXT APPLICATION · 1 OF ${applications.length}
+        </div>
+
+        <div class="item-top">
+
+          <div>
+            <h3>${escapeHTML(app.full_name)}</h3>
+
+            <p>
+              ${escapeHTML(app.email)}
+              · ${escapeHTML(app.country)}
+            </p>
+          </div>
+
+          <span class="status pending">PENDING</span>
+
+        </div>
+
+        <p>
+          <b>Experience:</b><br>
+          ${escapeHTML(app.experience)}
+        </p>
+
+        <p>
+          <b>Biography:</b><br>
+          ${escapeHTML(app.biography)}
+        </p>
+
+        <p>
+          <b>Specialties:</b><br>
+          ${escapeHTML(
+            Array.isArray(app.specialties)
+              ? app.specialties.join(", ")
+              : app.specialties
+          )}
+        </p>
+
+        ${
+          app.portfolio_url
+          ? `
+            <p>
+              <a href="${escapeHTML(app.portfolio_url)}"
+                 target="_blank"
+                 rel="noopener">
+                View portfolio
+              </a>
+            </p>
+          `
+          : ""
+        }
+
+        <div class="actions">
+
+          <button
+            class="primary"
+            id="approveApplicationButton"
+            onclick="reviewApplication('${app.id}','approved')">
+            Approve
+          </button>
+
+          <button
+            class="danger"
+            id="rejectApplicationButton"
+            onclick="reviewApplication('${app.id}','rejected')">
+            Reject
+          </button>
+
+        </div>
+
+      </div>
+
+    `;
+
   }catch(error){
-    alert("Application review failed: "+error.message);
+
+    container.innerHTML =
+      `<div class="message error">${escapeHTML(error.message)}</div>`;
+
   }
+
+}
+
+// ==========================================
+// APPROVED AND REJECTED HISTORY
+// ==========================================
+
+async function loadApplicationHistory(status){
+
+  const container = $(
+    status === "approved"
+      ? "approvedApplications"
+      : "rejectedApplications"
+  );
+
+  container.innerHTML =
+    '<div class="empty">Loading history...</div>';
+
+  try{
+
+    const {data,error} = await db
+      .from("contributor_applications")
+      .select("*")
+      .eq("status",status)
+      .order("created_at",{ascending:false});
+
+    if(error) throw error;
+
+    const applications = data || [];
+
+    if(!applications.length){
+
+      container.innerHTML = `
+        <div class="empty">
+          No ${status} applications yet.
+        </div>
+      `;
+
+      return;
+
+    }
+
+    container.innerHTML = applications.map(app=>`
+
+      <div class="item">
+
+        <div class="item-top">
+
+          <div>
+            <h3>${escapeHTML(app.full_name)}</h3>
+
+            <p>
+              ${escapeHTML(app.email)}
+              · ${escapeHTML(app.country)}
+            </p>
+          </div>
+
+          <span class="status ${status}">
+            ${status}
+          </span>
+
+        </div>
+
+        <p>
+          <b>Experience:</b>
+          ${escapeHTML(app.experience)}
+        </p>
+
+        <p>
+          <b>Biography:</b>
+          ${escapeHTML(app.biography)}
+        </p>
+
+        <p>
+          <b>Specialties:</b>
+          ${escapeHTML(
+            Array.isArray(app.specialties)
+              ? app.specialties.join(", ")
+              : app.specialties
+          )}
+        </p>
+
+        ${
+          app.portfolio_url
+          ? `
+            <p>
+              <a href="${escapeHTML(app.portfolio_url)}"
+                 target="_blank"
+                 rel="noopener">
+                View portfolio
+              </a>
+            </p>
+          `
+          : ""
+        }
+
+        <p class="muted">
+          Submitted: ${escapeHTML(app.created_at || "")}
+        </p>
+
+      </div>
+
+    `).join("");
+
+  }catch(error){
+
+    container.innerHTML =
+      `<div class="message error">${escapeHTML(error.message)}</div>`;
+
+  }
+
+}
+
+// ==========================================
+// APPROVE OR REJECT
+// ==========================================
+
+window.reviewApplication = async (id,decision)=>{
+
+  if(!isAdmin()) return;
+
+  if(reviewingApplication) return;
+
+  if(!["approved","rejected"].includes(decision)) return;
+
+  const confirmed = confirm(
+    "Are you sure you want to " + decision + " this application?"
+  );
+
+  if(!confirmed) return;
+
+  reviewingApplication = true;
+
+  const approveButton = $("approveApplicationButton");
+  const rejectButton = $("rejectApplicationButton");
+
+  if(approveButton) approveButton.disabled = true;
+  if(rejectButton) rejectButton.disabled = true;
+
+  $("adminApplications").innerHTML =
+    '<div class="empty">Processing application...</div>';
+
+  try{
+
+    // IMPORTANT:
+    // Keep the original VEYRA review function.
+    // It should update both the application
+    // and the contributor profile.
+
+    const {data,error} = await db.rpc(
+      "admin_review_veyra_application",
+      {
+        p_application_id:id,
+        p_decision:decision
+      }
+    );
+
+    if(error) throw error;
+
+    if(data?.success === false){
+
+      throw new Error(
+        data.error || "Application review failed."
+      );
+
+    }
+
+    // Refresh pending queue and history.
+    await loadAdminApplications();
+
+    // Update photo dashboard statistics.
+    await loadMyPhotos();
+
+    alert(
+      "Application successfully " +
+      decision +
+      ". The next applicant is now displayed."
+    );
+
+  }catch(error){
+
+    alert(
+      "Application review failed: " + error.message
+    );
+
+    // Restore the current applicant if processing failed.
+    await loadPendingApplication();
+
+  }finally{
+
+    reviewingApplication = false;
+
+  }
+
 };
 
-// ADMIN PHOTO REVIEW
+// ==========================================
+// ADMIN PHOTO EDITORIAL REVIEW
+// ==========================================
+
 async function loadAdminPhotos(){
-  const container=$("adminPhotos");
-  container.innerHTML='<div class="empty">Loading photographs...</div>';
+
+  const container = $("adminPhotos");
+
+  container.innerHTML =
+    '<div class="empty">Loading photographs...</div>';
+
   try{
-    const {data,error}=await db.from("photos")
+
+    const {data,error} = await db
+      .from("photos")
       .select("id,photographer_id,title,caption,location,photo_date,credit,storage_path,status,created_at")
       .order("created_at",{ascending:false});
-    if(error)throw error;
+
+    if(error) throw error;
+
     if(!data?.length){
-      container.innerHTML='<div class="empty">No photographs submitted yet.</div>';return;
+
+      container.innerHTML =
+        '<div class="empty">No photographs submitted yet.</div>';
+
+      return;
+
     }
 
-    const cards=await Promise.all(data.map(async p=>{
-      let url="";
-      try{url=await signedUrl(p.storage_path);}catch(_){}
-      return `<div class="photo-card">
-        ${url?`<img src="${url}" alt="${escapeHTML(p.title)}">`:""}
-        <div class="photo-info">
-          <h3>${escapeHTML(p.title)}</h3>
-          <p>${escapeHTML(p.caption||"")}</p>
-          <p>${escapeHTML(p.location||"Location not specified")} · ${escapeHTML(p.credit||"")}</p>
-          <span class="status ${escapeHTML(p.status)}">${escapeHTML(p.status)}</span>
-          ${p.status!=="published"?`<div class="actions">
-            <button class="primary" onclick="reviewPhoto('${p.id}','published')">Publish</button>
-            <button class="danger" onclick="reviewPhoto('${p.id}','rejected')">Reject</button>
-          </div>`:`<div class="actions">
-            <button class="secondary" onclick="reviewPhoto('${p.id}','pending_review')">Unpublish / return to review</button>
-          </div>`}
+    const cards = await Promise.all(data.map(async p=>{
+
+      let url = "";
+
+      try{
+        url = await signedUrl(p.storage_path);
+      }catch(_){}
+
+      return `
+
+        <div class="photo-card">
+
+          ${url ? `<img src="${url}" alt="${escapeHTML(p.title)}">` : ""}
+
+          <div class="photo-info">
+
+            <h3>${escapeHTML(p.title)}</h3>
+
+            <p>${escapeHTML(p.caption || "")}</p>
+
+            <p>
+              ${escapeHTML(p.location || "Location not specified")}
+              · ${escapeHTML(p.credit || "")}
+            </p>
+
+            <span class="status ${escapeHTML(p.status)}">
+              ${escapeHTML(p.status)}
+            </span>
+
+            ${
+              p.status !== "published"
+              ? `
+                <div class="actions">
+                  <button class="primary"
+                    onclick="reviewPhoto('${p.id}','published')">
+                    Publish
+                  </button>
+
+                  <button class="danger"
+                    onclick="reviewPhoto('${p.id}','rejected')">
+                    Reject
+                  </button>
+                </div>
+              `
+              : `
+                <div class="actions">
+                  <button class="secondary"
+                    onclick="reviewPhoto('${p.id}','pending_review')">
+                    Unpublish / return to review
+                  </button>
+                </div>
+              `
+            }
+
+          </div>
+
         </div>
-      </div>`;
+
+      `;
+
     }));
-    container.innerHTML=`<div class="photo-grid">${cards.join("")}</div>`;
+
+    container.innerHTML =
+      `<div class="photo-grid">${cards.join("")}</div>`;
+
   }catch(error){
-    container.innerHTML=`<div class="message error">${escapeHTML(error.message)}</div>`;
+
+    container.innerHTML =
+      `<div class="message error">${escapeHTML(error.message)}</div>`;
+
   }
+
 }
 
-window.reviewPhoto=async(id,status)=>{
-  if(!isAdmin())return;
-  if(!confirm("Change photograph status to "+status+"?"))return;
+// ==========================================
+// PHOTO REVIEW ACTION
+// ==========================================
+
+window.reviewPhoto = async (id,status)=>{
+
+  if(!isAdmin()) return;
+
+  if(!confirm("Change photograph status to "+status+"?")) return;
+
   try{
-    const {error}=await db.from("photos")
-      .update({status,is_submitted:status!=="draft"})
+
+    const {error} = await db
+      .from("photos")
+      .update({
+        status,
+        is_submitted:status!=="draft"
+      })
       .eq("id",id);
-    if(error)throw error;
+
+    if(error) throw error;
+
     await loadAdminPhotos();
     await loadMyPhotos();
+
     alert("Photograph status changed to "+status+".");
+
   }catch(error){
+
     alert("Could not update photograph: "+error.message);
+
   }
+
 };
 
+// ==========================================
 // LOGOUT
+// ==========================================
+
 async function logout(){
-  if(db)await db.auth.signOut();
-  currentUser=null;
-  currentProfile=null;
+
+  if(db) await db.auth.signOut();
+
+  currentUser = null;
+  currentProfile = null;
+
   showOnly("authScreen");
   showAuth("login");
+
 }
-window.logout=logout;
+
+window.logout = logout;
+
+// ==========================================
+// START
+// ==========================================
 
 initialize();
+
 })();
 </script>
+
 </body>
 </html>
